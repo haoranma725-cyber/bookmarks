@@ -1,0 +1,41 @@
+{
+  "title": "我的网址导航",
+  "categories": [
+    {
+      "name": "软件",
+      "icon": "fas fa-download",
+      "bgColor": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+      "links": [
+        { "title": "石用软件", "url": "https://shiyrj.top/", "desc": "下载日常软件与大学生专用软件" }
+      ]
+    },
+    {
+      "name": "游戏",
+      "icon": "fas fa-gamepad",
+      "bgColor": "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+      "links": [
+        { "title": "Gamer520", "url": "https://www.gamer520.com/", "desc": "游戏资源下载" },
+        { "title": "Koyso", "url": "https://koyso.to/", "desc": "游戏资源下载" },
+        { "title": "番茄游戏", "url": "https://www.d3x7.com/", "desc": "游戏资源下载" }
+      ]
+    },
+    {
+      "name": "Galgame",
+      "icon": "fas fa-heart",
+      "bgColor": "linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)",
+      "links": [
+        { "title": "Cngal", "url": "https://www.cngal.org/", "desc": "Galgame 资料站" },
+        { "title": "Touchgal", "url": "https://www.touchgal.ink/", "desc": "Galgame 资源网站" },
+        { "title": "稻荷Gal", "url": "https://inarigal.com/", "desc": "Galgame 资源网站" }
+      ]
+    },
+    {
+      "name": "其他",
+      "icon": "fas fa-microchip",
+      "bgColor": "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+      "links": [
+        { "title": "EDAdong", "url": "https://www.edadong.com/", "desc": "EDA 电子元器件学习网站" }
+      ]
+    }
+  ]
+}
