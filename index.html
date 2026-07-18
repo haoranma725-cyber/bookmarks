@@ -3,313 +3,353 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的网址导航</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<title>耶格的小屋</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    font-family: -apple-system, 'Quicksand', 'Nimbus Roman No9 L', 'PingFang SC', 'Hiragino Sans GB', 'Noto Serif SC', 'Microsoft Yahei', 'WenQuanYi Micro Hei', 'ST Heiti', sans-serif;
-    background: #fff;
-    color: #4c4948;
-    font-size: 15px;
-    line-height: 2;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #1a1a2e url(img/bg.jpg) fixed center/cover no-repeat;
+    color: #fff;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
+    display: flex; align-items: center; justify-content: center;
   }
 
-  /* ── 背景图（可选替换 url） ── */
-  #web_bg {
-    position: fixed;
-    z-index: -999;
-    width: 100%;
-    height: 100%;
-    background: #f6f8fa;
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-  }
-
-  /* ── 顶部导航栏 ── */
-  .top-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 18px 24px;
-  }
-  .top-nav .site-name {
-    font-size: 20px;
-    font-weight: 700;
-    color: #1f2d3d;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .top-nav .site-name i { color: #49b1f5; font-size: 24px; }
-  .top-nav .nav-links { display: flex; gap: 22px; }
-  .top-nav .nav-links a {
-    text-decoration: none;
-    color: #4c4948;
-    font-size: 14px;
-    transition: color .2s;
-  }
-  .top-nav .nav-links a:hover { color: #49b1f5; }
-
-  /* ── 主内容区 ── */
+  /* ── 主容器 ── */
   .main {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 24px 60px;
-    animation: bottom-top 1s;
+    width: 100%; max-width: 1000px; padding: 40px 24px;
+    display: flex; flex-direction: column; gap: 40px;
   }
 
-  @keyframes bottom-top {
-    0% { opacity: 0; transform: translateY(35px); }
-    100% { opacity: 1; transform: translateY(0); }
-  }
+  /* ── 头部 ── */
+  header { text-align: center; }
+  header h1 { font-size: 36px; font-weight: 700; color: rgba(255,255,255,.92); letter-spacing: -.5px; text-shadow: 0 2px 12px rgba(0,0,0,.3); }
+  header p { font-size: 15px; color: rgba(255,255,255,.55); margin-top: 6px; }
 
-  /* ── 搜索 ── */
-  .search-wrap {
-    max-width: 500px;
-    margin: 16px auto 48px;
-    display: flex;
-    align-items: center;
-    background: #fff;
-    border-radius: 50px;
-    padding: 8px 10px 8px 22px;
-    box-shadow: 0 3px 8px 6px rgba(7,17,27,.05);
-    transition: box-shadow .3s;
-  }
-  .search-wrap:focus-within {
-    box-shadow: 0 0 0 3px rgba(73,177,245,.2), 0 3px 8px 6px rgba(7,17,27,.05);
-  }
-  .search-wrap i { color: #aaa; font-size: 15px; margin-right: 10px; }
-  .search-wrap input {
-    flex: 1; border: none; outline: none; font-size: 14px;
-    background: transparent; color: #4c4948;
-  }
-  .search-wrap input::placeholder { color: #bbb; }
-  .search-wrap .kbd {
-    font-size: 11px; color: #aaa; background: #f0f1f4;
-    padding: 4px 12px; border-radius: 20px; white-space: nowrap;
-  }
-
-  /* ── 分类标题 ── */
-  .cat-section { margin-bottom: 44px; }
-
-  .cat-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-  .cat-title .dot {
-    width: 36px; height: 36px; border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 16px;
-  }
-  .cat-title h2 {
-    font-size: 20px; font-weight: 700; color: #1f2d3d; margin: 0;
-  }
-  .cat-title .badge {
-    margin-left: auto;
-    font-size: 12px; color: #999; background: #fff;
-    border-radius: 20px; padding: 4px 14px;
-    box-shadow: 0 1px 4px rgba(0,0,0,.06);
-  }
-
-  /* ── 卡片网格 ── */
-  .cards-grid {
+  /* ── 分类卡片网格 ── */
+  .cat-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 32px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    justify-items: center;
   }
 
-  /* ── 单个卡片（复刻 edadong 的 category-card 风格） ── */
-  .link-card {
+  /* ── 分类卡片 ── */
+  .cat-card {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: 320px;
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,.1);
+    width: 100%; max-width: 240px; aspect-ratio: 1;
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 28px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 24px rgba(0,0,0,.15);
     transition: all .4s cubic-bezier(.25, .46, .45, .94);
-    text-decoration: none;
-    border: 1px solid rgba(255,255,255,.1);
-  }
-  .link-card:hover {
-    transform: translateY(-10px) scale(1.01);
-    box-shadow: 0 24px 50px rgba(0,0,0,.18);
+    overflow: hidden;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  /* 卡片暗色遮罩 */
-  .link-card::before {
+  .cat-card::after {
     content: '';
-    position: absolute; inset: 0; z-index: 1;
-    background: linear-gradient(180deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,.55) 100%);
-    transition: opacity .4s ease;
+    position: absolute; inset: 0; border-radius: 28px;
+    opacity: 0; transition: opacity .4s;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.25), transparent 70%);
   }
-  .link-card:hover::before { opacity: .75; }
 
-  /* 卡片背景层 */
-  .card-bg {
-    position: absolute; inset: 0; z-index: 0;
-    display: flex; align-items: center; justify-content: center;
-    background-size: cover; background-position: center;
-    background-repeat: no-repeat;
-    transition: transform .6s cubic-bezier(.25, .46, .45, .94);
+  .cat-card:hover {
+    transform: translateY(-8px) scale(1.04);
+    background: rgba(255,255,255,.14);
+    border-color: rgba(255,255,255,.16);
+    box-shadow: 0 8px 32px rgba(0,0,0,.25), 0 24px 72px rgba(0,0,0,.2);
   }
-  .link-card:hover .card-bg { transform: scale(1.08); }
+  .cat-card:hover::after { opacity: 1; }
+  .cat-card:active { transform: translateY(-4px) scale(1.01); }
 
-  /* 大图标圆圈 */
-  .card-bg i {
-    position: relative; z-index: 2;
-    width: 104px; height: 104px;
+  .cat-card .icon-ring {
+    width: 72px; height: 72px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    border-radius: 50%; font-size: 52px;
-    color: rgba(255,255,255,.95);
-    text-shadow: 0 4px 12px rgba(0,0,0,.35);
-    background: rgba(0,0,0,.22);
+    font-size: 32px; color: #fff; font-weight: 700;
+    transition: transform .35s ease;
+  }
+  .cat-card:hover .icon-ring { transform: scale(1.1); }
+
+  .cat-card .title {
+    font-size: 20px; font-weight: 700; color: rgba(255,255,255,.9); letter-spacing: .02em;
+  }
+  .cat-card .sub {
+    font-size: 13px; color: rgba(255,255,255,.5); margin-top: -8px;
+  }
+
+  /* ── 弹窗遮罩 ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,.45);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
-    border: 1px solid rgba(255,255,255,.12);
-    transition: transform .4s ease;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden;
+    transition: opacity .35s ease, visibility .35s ease;
   }
-  .link-card:hover .card-bg i { transform: scale(1.1); }
+  .modal-overlay.open { opacity: 1; visibility: visible; }
 
-  /* 底部信息栏（毛玻璃） */
-  .card-info {
-    position: relative; z-index: 2;
-    padding: 26px 28px;
-    text-align: left;
-    background: rgba(255,255,255,.08);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-top: 1px solid rgba(255,255,255,.12);
+  /* ── 弹窗面板 ── */
+  .modal-panel {
+    background: rgba(30,30,50,.92);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 24px;
+    width: 90%; max-width: 520px; max-height: 80vh;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    transform: translateY(40px);
+    transition: transform .4s cubic-bezier(.25, .46, .45, .94);
+    overflow: hidden;
   }
-  .card-info h3 {
-    margin: 0 0 6px;
-    color: #fff;
-    font-size: 26px;
-    font-weight: 700;
-    text-shadow: 0 2px 4px rgba(0,0,0,.25);
-    letter-spacing: .02em;
-  }
-  .card-info p {
-    margin: 0;
-    color: rgba(255,255,255,.85);
-    font-size: 15px;
-    line-height: 1.6;
-    text-shadow: 0 1px 2px rgba(0,0,0,.2);
-    opacity: .85;
-  }
+  .modal-overlay.open .modal-panel { transform: translateY(0); }
 
-  .hl {
-    background: rgba(255,255,255,.3);
-    border-radius: 3px;
-    padding: 0 3px;
+  /* ── 弹窗头部 ── */
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 24px 16px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
   }
+  .modal-head .title-group {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .modal-head .dot {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 18px; font-weight: 700; flex-shrink: 0;
+  }
+  .modal-head h2 { font-size: 22px; font-weight: 700; color: rgba(255,255,255,.9); }
+  .modal-head .badge {
+    font-size: 13px; color: rgba(255,255,255,.5); background: rgba(255,255,255,.08);
+    border-radius: 20px; padding: 3px 14px; white-space: nowrap;
+  }
+  .modal-close {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.08); border: none; cursor: pointer;
+    font-size: 18px; color: rgba(255,255,255,.5); transition: all .2s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,.16); color: rgba(255,255,255,.85); }
 
-  /* ── 空结果 ── */
-  .empty { display: none; text-align: center; padding: 80px 0; color: #aaa; }
-  .empty.show { display: block; }
-  .empty i { font-size: 44px; margin-bottom: 16px; display: block; }
+  /* ── 弹窗链接列表 ── */
+  .modal-links {
+    flex: 1; overflow-y: auto; padding: 12px 24px 24px;
+  }
+  .modal-links::-webkit-scrollbar { width: 4px; }
+  .modal-links::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 4px; }
+
+  .link-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px; border-radius: 14px;
+    text-decoration: none; color: inherit;
+    transition: background .2s;
+    margin-bottom: 4px;
+  }
+  .link-item:hover { background: rgba(255,255,255,.06); }
+
+  .link-item .thumb {
+    width: 44px; height: 44px; border-radius: 12px;
+    background-size: cover; background-position: center;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 18px; font-weight: 700;
+  }
+  .link-item .info { min-width: 0; }
+  .link-item .info .l-title {
+    font-size: 15px; font-weight: 600; color: rgba(255,255,255,.9);
+  }
+  .link-item .info .l-desc {
+    font-size: 13px; color: rgba(255,255,255,.5); overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap;
+    margin-top: 2px;
+  }
+  .link-item .info .l-host {
+    font-size: 12px; color: rgba(255,255,255,.3); margin-top: 2px;
+  }
+  .link-item .arrow {
+    margin-left: auto; color: rgba(255,255,255,.2); font-size: 14px; flex-shrink: 0;
+  }
 
   /* ── 页脚 ── */
   footer {
-    text-align: center; padding: 10px 0 40px;
-    font-size: 12px; color: #ccc;
+    text-align: center; font-size: 13px; color: rgba(255,255,255,.25);
   }
 
-  @media (max-width: 768px) {
-    .cards-grid {
-      grid-template-columns: 1fr;
-      gap: 22px;
-    }
-    .link-card { min-height: 260px; }
-    .card-bg i { width: 80px; height: 80px; font-size: 40px; }
-    .card-info { padding: 20px 22px; }
-    .card-info h3 { font-size: 22px; }
-    .search-wrap .kbd { display: none; }
+  @media (max-width: 640px) {
+    .main { padding: 24px 14px; gap: 28px; }
+    header h1 { font-size: 28px; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .cat-card { max-width: none; border-radius: 22px; }
+    .cat-card .icon-ring { width: 56px; height: 56px; font-size: 26px; }
+    .cat-card .title { font-size: 17px; }
+    .modal-panel { width: 95%; max-height: 85vh; border-radius: 20px 20px 0 0; margin-top: auto; }
+    .modal-head { padding: 18px 18px 14px; }
+    .modal-links { padding: 8px 14px 20px; }
   }
 </style>
 </head>
 <body>
 
-<div id="web_bg"></div>
+<div class="main">
+  <header>
+    <h1>📌 耶格的小屋</h1>
+    <p>来都来了，那就看看吧</p>
+  </header>
 
-<nav class="top-nav">
-  <a class="site-name" href="#"><i class="fas fa-link"></i> 我的导航</a>
-  <div class="nav-links">
-    <a href="#"><i class="fas fa-home"></i> 首页</a>
+  <div class="cat-grid" id="catGrid"></div>
+
+  <footer>点击卡片查看链接</footer>
+</div>
+
+<!-- ── 弹窗 ── -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-panel">
+    <div class="modal-head" id="modalHead"></div>
+    <div class="modal-links" id="modalLinks"></div>
   </div>
-</nav>
-
-<div class="main" id="main">
-
-  <div class="search-wrap">
-    <i class="fas fa-search"></i>
-    <input type="text" id="q" placeholder="搜索网址…" autofocus>
-    <span class="kbd" id="kbdHint">Ctrl+K</span>
-  </div>
-
-  <div id="app"></div>
-
-  <div class="empty" id="empty">
-    <i class="fas fa-inbox"></i>
-    <p>没有找到匹配的网址</p>
-  </div>
-
-  <footer>Ctrl+K 聚焦搜索</footer>
 </div>
 
 <script>
+var GRADIENTS = [
+  "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+  "linear-gradient(135deg, #ee5a24 0%, #f093fb 100%)",
+  "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
+  "linear-gradient(135deg, #f5af19 0%, #f12711 100%)",
+  "linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%)",
+  "linear-gradient(135deg, #cc2b5e 0%, #753a88 100%)",
+  "linear-gradient(135deg, #42275a 0%, #734b6d 100%)",
+  "linear-gradient(135deg, #bdc3c7 0%, #2c3e50 100%)",
+  "linear-gradient(135deg, #ee9ca7 0%, #ffdde1 100%)",
+  "linear-gradient(135deg, #00b4db 0%, #0083b0 100%)",
+  "linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%)",
+  "linear-gradient(135deg, #f83600 0%, #f9d423 100%)",
+  "linear-gradient(135deg, #0ba360 0%, #3cba92 100%)",
+  "linear-gradient(135deg, #e96443 0%, #904e95 100%)",
+  "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
+  "linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)"
+];
+
 var SITE_DATA = {
-  title: "我的网址导航",
+  title: "耶格的小屋",
   categories: [
     {
       name: "软件",
-      icon: "fas fa-download",
-      color: "#667eea",
-      bg: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
       links: [
-        { title: "石用软件", url: "https://shiyrj.top/", desc: "下载日常软件与大学生专用软件" }
+        { title: "石用软件", url: "https://shiyrj.top/", desc: "下载日常软件与大学生专用软件" },
+        { title: "Get软件库", url: "https://getr.top/", desc: "办公软件下载" },
+        { title: "办公绿软", url: "https://www.5071211.com/", desc: "电脑常用软件" },
+        { title: "软大侠", url: "https://www.ruandaxia.com/", desc: "软件资源分享" },
+        { title: "果核剥壳", url: "https://www.ghxi.com/", desc: "实用软件分享" },
+        { title: "佛系软件", url: "https://foxirj.com/", desc: "软件资源" },
+        { title: "小众技术", url: "https://www.xiaozhongjishu.com/?from=itab", desc: "技术资源合集" },
+        { title: "酷软分享", url: "https://link3.cc/gusha666?channel=2", desc: "Gusha软件库合集" }
       ]
     },
     {
       name: "游戏",
-      icon: "fas fa-gamepad",
-      color: "#f5576c",
-      bg: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
       links: [
         { title: "Gamer520", url: "https://www.gamer520.com/", desc: "游戏资源下载" },
         { title: "Koyso", url: "https://koyso.to/", desc: "游戏资源下载" },
-        { title: "番茄游戏", url: "https://www.d3x7.com/", desc: "游戏资源下载" }
+        { title: "番茄游戏", url: "https://www.d3x7.com/", desc: "游戏资源下载" },
+        { title: "Kooink", url: "https://kooink.com/", desc: "游戏网站" },
+        { title: "小霸王", url: "https://www.yikm.net/", desc: "在线小霸王游戏模拟器" },
+        { title: "XD游戏", url: "https://www.xdgame.com/", desc: "国外沙雕小游戏" },
+        { title: "彩虹六号", url: "https://r6.002.hk/index", desc: "彩虹六号围攻旧版本" },
+        { title: "MC模组", url: "https://bbsmc.net/", desc: "我的世界模组社区" },
+        { title: "MC建筑", url: "https://builditapp.com/", desc: "我的世界建筑灵感" },
+        { title: "存档修改", url: "https://www.saveeditonline.com/", desc: "单机游戏虚拟货币修改" },
+        { title: "修改器", url: "https://users.playground.ru/1367691/posts", desc: "单机游戏修改器" }
       ]
     },
     {
       name: "Galgame",
-      icon: "fas fa-heart",
-      color: "#a18cd1",
-      bg: "linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)",
       links: [
         { title: "Cngal", url: "https://www.cngal.org/", desc: "Galgame 资料站" },
         { title: "Touchgal", url: "https://www.touchgal.ink/", desc: "Galgame 资源网站" },
-        { title: "稻荷Gal", url: "https://inarigal.com/", desc: "Galgame 资源网站" }
+        { title: "稻荷Gal", url: "https://inarigal.com/", desc: "Galgame 资源网站" },
+        { title: "ci-en", url: "https://ci-en.dlsite.com/", desc: "同人游戏创作者平台" },
+        { title: "AHSEMHS", url: "https://ahsemhs.xyz/?ref=101406#/", desc: "H游资源" }
+      ]
+    },
+    {
+      name: "工具",
+      links: [
+        { title: "图片变清晰", url: "https://www.tpqxb.com/cleaner", desc: "在线图片清晰度增强" },
+        { title: "在线抠图", url: "https://zh.bgsub.com/webapp/", desc: "AI 一键抠图" },
+        { title: "Desmos", url: "https://www.desmos.com/calculator?lang=zh-CN", desc: "数学函数图像生成器" },
+        { title: "文字转图", url: "https://www.lddgo.net/image/text-to-image", desc: "文字转图片工具" },
+        { title: "照片做旧", url: "https://magiconch.com/vaporwave/?from=patina", desc: "蒸汽波/做旧滤镜" },
+        { title: "照片做旧2", url: "https://magiconch.com/patina/", desc: "复古锈迹效果" },
+        { title: "BoardMix", url: "https://boardmix.cn/app/home", desc: "白板与思维导图工具" },
+        { title: "PPT模板", url: "https://www.hippter.com/", desc: "PPT 模板资源" },
+        { title: "PDF24", url: "https://tools.pdf24.org/zh/", desc: "在线 PDF 转换处理" },
+        { title: "iLovePDF", url: "https://www.ilovepdf.com/zh-cn", desc: "PDF 在线转换工具" },
+        { title: "简历模板", url: "https://www.jianlimoban-ziyuan.com/zhongwen/", desc: "中文简历模板资源" },
+        { title: "工具箱", url: "https://tools.liumingye.cn/#/", desc: "在线工具箱" },
+        { title: "搜台词", url: "https://33tc.net/", desc: "台词搜索" },
+        { title: "音效素材", url: "https://my-instants.com/", desc: "雷霆音效素材库" },
+        { title: "AI提示词", url: "https://prompt123.cn/", desc: "AI 提示词资源" },
+        { title: "查AI重", url: "https://aigc.qianbixiezuo.com/paper_aigc_check", desc: "免费AI检测，亲测接近维普查" },
+        { title: "Excel公式", url: "https://www.lanrenexcel.com/", desc: "Excel 公式与技巧" },
+        { title: "电脑工具", url: "https://www.softwareok.com/", desc: "对电脑有帮助的实用小软件" },
+        { title: "Datatool", url: "https://www.datatool.vip/", desc: "数据处理工具" }
+      ]
+    },
+    {
+      name: "学习",
+      links: [
+        { title: "菜鸟教程", url: "https://www.runoob.com/", desc: "全栈编程入门教程" },
+        { title: "编程学习", url: "https://www.biancheng.love/", desc: "编程入门学习资源" },
+        { title: "全历史", url: "https://www.allhistory.com/", desc: "历史知识图谱" },
+        { title: "WikiHow", url: "https://www.wikihow.com/Main-Page", desc: "万事指南" },
+        { title: "XD学习网", url: "https://www.xuexi67.com/", desc: "学习资源" },
+        { title: "大学经验", url: "https://www.kkdaxue.com/", desc: "各专业前辈学习建议" },
+        { title: "考试酷", url: "https://www.examcoo.com/", desc: "在线考试与题库" },
+        { title: "Skill网站", url: "https://skillsmp.com/zh", desc: "技能学习平台" }
+      ]
+    },
+    {
+      name: "发现",
+      links: [
+        { title: "果汁实验室", url: "http://guozhivip.com/lab/", desc: "有趣的在线小工具与发现" },
+        { title: "硬核指南", url: "https://yinghezhinan.com/", desc: "视频、二次元、游戏综合推荐" },
+        { title: "爱纯净", url: "https://www.aichunjing.cn/", desc: "实用网站推荐" },
+        { title: "爱分享导航", url: "https://ifxdh.com/", desc: "实用网址导航" },
+        { title: "FMHY", url: "https://fmhy.net/", desc: "强大的资源导航站" },
+        { title: "TinyWow", url: "https://tinywow.com/", desc: "强大免费在线工具集合" },
+        { title: "Semrush", url: "https://zh.semrush.com/trending-websites/global/adult", desc: "全球热门趋势网站" },
+        { title: "BadNews", url: "https://bad.news/", desc: "互联网趣闻" }
+      ]
+    },
+    {
+      name: "影音",
+      links: [
+        { title: "电影电视", url: "https://iitang.com/tv", desc: "在线影视资源" },
+        { title: "歌曲海", url: "https://www.gequhai.com/", desc: "音乐资源" }
       ]
     },
     {
       name: "电子",
-      icon: "fas fa-microchip",
-      color: "#4facfe",
-      bg: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
       links: [
-        { title: "EDAdong", url: "https://www.edadong.com/", desc: "EDA 电子元器件学习网站" }
+        { title: "EDAdong", url: "https://www.edadong.com/", desc: "EDA 电子元器件学习网站" },
+        { title: "电气毕设", url: "https://www.aiesst.cn/product", desc: "电气专业毕设课设资源" }
+      ]
+    },
+    {
+      name: "就业",
+      links: [
+        { title: "大学生就业", url: "https://account.chsi.com.cn/passport/login?service=https://job.ncss.cn/student/connect/chsi&entrytype=stu", desc: "国家大学生就业服务平台" },
+        { title: "高校人才网", url: "https://www.gaoxiaojob.com/", desc: "高校招聘与求职" }
       ]
     }
   ]
@@ -321,99 +361,139 @@ function xss(s) {
   return d.innerHTML;
 }
 
-function escapeRe(s) {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function getHost(url) {
+  try { return new URL(url).hostname.replace('www.', ''); }
+  catch(e) { return url; }
 }
 
-function hl(text, kw) {
-  if (!kw) return xss(text);
-  var re = new RegExp('(' + escapeRe(kw) + ')', 'gi');
-  return xss(text).replace(re, '<span class="hl">$1</span>');
+function getFavicon(url) {
+  try {
+    var host = new URL(url).hostname;
+    return 'https://icons.duckduckgo.com/ip3/' + host + '.ico';
+  } catch(e) { return ''; }
 }
 
-function render(data, keyword) {
-  var app = document.getElementById('app');
-  var empty = document.getElementById('empty');
-  var kw = keyword.trim().toLowerCase();
-  var any = false;
+/* ── 渲染首页分类卡片 ── */
+function renderCards() {
+  var grid = document.getElementById('catGrid');
   var html = '';
-
-  for (var c = 0; c < data.categories.length; c++) {
-    var cat = data.categories[c];
-    var links = kw
-      ? cat.links.filter(function(l) {
-          return l.title.toLowerCase().indexOf(kw) !== -1
-            || (l.desc || '').toLowerCase().indexOf(kw) !== -1
-            || l.url.toLowerCase().indexOf(kw) !== -1;
-        })
-      : cat.links;
-
-    if (links.length === 0) continue;
-    any = true;
-
-    html += '<div class="cat-section">';
-    html += '<div class="cat-title">';
-    html += '<div class="dot" style="background:' + cat.bg + '"><i class="' + cat.icon + '"></i></div>';
-    html += '<h2>' + xss(cat.name) + '</h2>';
-    html += '<span class="badge">' + links.length + '</span>';
+  for (var i = 0; i < SITE_DATA.categories.length; i++) {
+    var cat = SITE_DATA.categories[i];
+    var gradient = GRADIENTS[i % GRADIENTS.length];
+    html += '<div class="cat-card" data-idx="' + i + '">';
+    html += '<div class="icon-ring" style="background:' + gradient + '">' + xss(cat.name.charAt(0)) + '</div>';
+    html += '<div class="title">' + xss(cat.name) + '</div>';
+    html += '<div class="sub">' + cat.links.length + ' 个链接</div>';
     html += '</div>';
+  }
+  grid.innerHTML = html;
+}
 
-    html += '<div class="cards-grid">';
+/* ── 弹窗控制 ── */
+var overlay = document.getElementById('modalOverlay');
+var currentCategory = -1;
+var isClosing = false;
 
-    for (var i = 0; i < links.length; i++) {
-      var link = links[i];
-      // 每个链接可以有自己的色彩，否则用分类的
-      var bg = link.bg || cat.bg;
-      var icon = link.icon || cat.icon;
-      var color = link.color || cat.color;
+function openModal(idx) {
+  if (isClosing) return;
+  currentCategory = idx;
+  var cat = SITE_DATA.categories[idx];
+  var gradient = GRADIENTS[idx % GRADIENTS.length];
 
-      html += '<a class="link-card" href="' + xss(link.url) + '" target="_blank" rel="noopener">';
+  // 渲染头部
+  var headHtml = '';
+  headHtml += '<div class="title-group">';
+  headHtml += '<div class="dot" style="background:' + gradient + '">' + xss(cat.name.charAt(0)) + '</div>';
+  headHtml += '<h2>' + xss(cat.name) + '</h2>';
+  headHtml += '<span class="badge">' + cat.links.length + ' 个</span>';
+  headHtml += '</div>';
+  headHtml += '<button class="modal-close" id="modalClose">&times;</button>';
+  document.getElementById('modalHead').innerHTML = headHtml;
 
-      html += '<div class="card-bg" style="background:' + bg + '">';
-      html += '<i class="' + xss(icon) + '"></i>';
-      html += '</div>';
+  // 渲染链接列表
+  var linksHtml = '';
+  var fallbackColors = ['#667eea','#ee5a24','#11998e','#f5af19','#2193b0','#cc2b5e','#8e2de2','#00b4db','#e96443','#fa709a'];
+  for (var i = 0; i < cat.links.length; i++) {
+    var link = cat.links[i];
+    var favicon = link.img || getFavicon(link.url);
+    var fbColor = fallbackColors[i % fallbackColors.length];
+    var initial = link.title.charAt(0);
+    linksHtml += '<a class="link-item" href="' + xss(link.url) + '" target="_blank" rel="noopener">';
+    linksHtml += '<div class="thumb" style="background-color:' + fbColor + '">';
+    linksHtml += '<img src="' + xss(favicon) + '" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:12px" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">';
+    linksHtml += '<span style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff">' + xss(initial) + '</span>';
+    linksHtml += '</div>';
+    linksHtml += '<div class="info">';
+    linksHtml += '<div class="l-title">' + xss(link.title) + '</div>';
+    if (link.desc) linksHtml += '<div class="l-desc">' + xss(link.desc) + '</div>';
+    linksHtml += '<div class="l-host">' + xss(getHost(link.url)) + '</div>';
+    linksHtml += '</div>';
+    linksHtml += '<span class="arrow">&#10095;</span>';
+    linksHtml += '</a>';
+  }
+  document.getElementById('modalLinks').innerHTML = linksHtml;
 
-      html += '<div class="card-info">';
-      html += '<h3>' + hl(link.title, kw) + '</h3>';
-      html += '<p>' + hl(link.desc || '', kw) + '</p>';
-      html += '</div>';
+  // 绑定关闭
+  document.getElementById('modalClose').onclick = closeModal;
 
-      html += '</a>';
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  isClosing = true;
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  // 动画结束后重置
+  setTimeout(function() {
+    currentCategory = -1;
+    isClosing = false;
+  }, 400);
+}
+
+// 点击遮罩关闭
+overlay.addEventListener('click', function(e) {
+  if (e.target === overlay) closeModal();
+});
+
+// ESC 关闭
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+});
+
+// 点击音效
+(function sound() {
+  var audio = new Audio('snd/click.mp3');
+  audio.volume = 0.5;
+  document.addEventListener('click', function(e) {
+    var el = e.target;
+    while (el && el !== document.body) {
+      if ((el.classList && el.classList.contains('cat-card')) ||
+          (el.classList && el.classList.contains('link-item'))) {
+        audio.currentTime = 0;
+        audio.play().catch(function() {});
+        return;
+      }
+      el = el.parentElement;
     }
-
-    html += '</div></div>';
-  }
-
-  app.innerHTML = html;
-  if (!any && kw !== '') {
-    empty.classList.add('show');
-  } else {
-    empty.classList.remove('show');
-  }
-}
-
-function focusSearch() {
-  var q = document.getElementById('q');
-  q.focus(); q.select();
-}
-
-(function init() {
-  var data = SITE_DATA;
-  document.title = data.title;
-  window.document.querySelector('.site-name').innerHTML = '<i class="fas fa-link"></i> ' + data.title;
-
-  var input = document.getElementById('q');
-  input.addEventListener('input', function() { render(data, input.value); });
-
-  document.addEventListener('keydown', function(e) {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); focusSearch(); }
   });
-
-  var isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
-  document.getElementById('kbdHint').textContent = isMac ? '⌘K' : 'Ctrl+K';
-
-  render(data, '');
 })();
+
+// 绑定卡片点击
+document.getElementById('catGrid').addEventListener('click', function(e) {
+  var el = e.target;
+  while (el && el !== this) {
+    if (el.classList && el.classList.contains('cat-card')) {
+      var idx = parseInt(el.getAttribute('data-idx'));
+      if (!isNaN(idx)) openModal(idx);
+      return;
+    }
+    el = el.parentElement;
+  }
+});
+
+// 初始化
+renderCards();
 </script>
 
 </body>
