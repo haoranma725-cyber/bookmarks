@@ -13,19 +13,92 @@
     color: #fff;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
-    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── 欢迎页（第一屏） ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 40px 24px;
+    opacity: 1;
+    transition: opacity .5s ease;
+  }
+  .hero h1 {
+    font-size: 52px; font-weight: 800; color: rgba(255,255,255,.97);
+    letter-spacing: 4px; text-shadow: 0 4px 24px rgba(0,0,0,.5);
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 18px; color: rgba(255,255,255,.65); letter-spacing: 2px;
+    margin-bottom: 44px;
+  }
+  .hero .enter-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 40px;
+    font-size: 16px; font-weight: 600; color: rgba(255,255,255,.9);
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50px;
+    text-decoration: none; cursor: pointer;
+    transition: all .3s ease;
+    user-select: none;
+  }
+  .hero .enter-btn:hover {
+    border-color: rgba(255,255,255,.7);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+  /* 点击进入后的淡出动画 */
+  .hero.fade-out {
+    animation: heroFade .7s ease forwards;
+  }
+  @keyframes heroFade {
+    to { opacity: 0; transform: scale(1.06); }
+  }
+  .hero .scroll-hint {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: rgba(255,255,255,.45); font-size: 13px; letter-spacing: 1px;
+  }
+  .hero .scroll-hint .arrow {
+    width: 24px; height: 24px;
+    border-right: 2px solid rgba(255,255,255,.5);
+    border-bottom: 2px solid rgba(255,255,255,.5);
+    transform: rotate(45deg);
+    animation: scrollDown 1.6s ease-in-out infinite;
+  }
+  @keyframes scrollDown {
+    0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: .4; }
+    50% { transform: rotate(45deg) translate(6px, 6px); opacity: 1; }
   }
 
   /* ── 主容器 ── */
   .main {
-    width: 100%; max-width: 1000px; padding: 40px 24px;
+    width: 100%; max-width: 1000px; margin: 0 auto;
+    padding: 60px 24px 40px;
     display: flex; flex-direction: column; gap: 40px;
   }
 
   /* ── 头部 ── */
-  header { text-align: center; }
-  header h1 { font-size: 36px; font-weight: 700; color: rgba(255,255,255,.92); letter-spacing: -.5px; text-shadow: 0 2px 12px rgba(0,0,0,.3); }
-  header p { font-size: 15px; color: rgba(255,255,255,.55); margin-top: 6px; }
+  header { text-align: center; position: relative; }
+  header .logo {
+    width: 64px; height: 64px; margin: 0 auto 14px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 8px 30px rgba(102,126,234,.4);
+    animation: logoPulse 3s ease-in-out infinite;
+  }
+  @keyframes logoPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 30px rgba(102,126,234,.4); }
+    50% { transform: scale(1.05); box-shadow: 0 8px 40px rgba(102,126,234,.6); }
+  }
+  header h1 { font-size: 36px; font-weight: 700; color: rgba(255,255,255,.95); letter-spacing: -.5px; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+  header p { font-size: 15px; color: rgba(255,255,255,.6); margin-top: 6px; letter-spacing: .05em; }
 
   /* ── 分类卡片网格 ── */
   .cat-grid {
@@ -53,11 +126,28 @@
     overflow: hidden;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
+    opacity: 0;
+    transform: translateY(30px);
   }
+
+  .cat-card.show {
+    animation: cardIn .6s ease forwards;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* 卡片背景图片 */
+  .cat-card .card-bg { display: none; }
+
+  /* 卡片蒙层（压暗让文字可读） */
+  .cat-card .card-mask { display: none; }
 
   .cat-card::after {
     content: '';
-    position: absolute; inset: 0; border-radius: 28px;
+    position: absolute; inset: 0; border-radius: 28px; z-index: 2;
     opacity: 0; transition: opacity .4s;
     background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.25), transparent 70%);
   }
@@ -72,18 +162,24 @@
   .cat-card:active { transform: translateY(-4px) scale(1.01); }
 
   .cat-card .icon-ring {
+    position: relative; z-index: 3;
     width: 72px; height: 72px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     font-size: 32px; color: #fff; font-weight: 700;
+    box-shadow: 0 4px 16px rgba(0,0,0,.3);
     transition: transform .35s ease;
   }
-  .cat-card:hover .icon-ring { transform: scale(1.1); }
+  .cat-card:hover .icon-ring { transform: scale(1.15) rotate(8deg); }
 
   .cat-card .title {
-    font-size: 20px; font-weight: 700; color: rgba(255,255,255,.9); letter-spacing: .02em;
+    position: relative; z-index: 3;
+    font-size: 20px; font-weight: 700; color: rgba(255,255,255,.95); letter-spacing: .02em;
+    text-shadow: 0 2px 8px rgba(0,0,0,.4);
   }
   .cat-card .sub {
-    font-size: 13px; color: rgba(255,255,255,.5); margin-top: -8px;
+    position: relative; z-index: 3;
+    font-size: 13px; color: rgba(255,255,255,.6); margin-top: -8px;
+    text-shadow: 0 1px 4px rgba(0,0,0,.3);
   }
 
   /* ── 弹窗遮罩 ── */
@@ -182,11 +278,16 @@
 
   /* ── 页脚 ── */
   footer {
-    text-align: center; font-size: 13px; color: rgba(255,255,255,.25);
+    text-align: center; font-size: 13px; color: rgba(255,255,255,.35);
+    line-height: 1.8;
   }
+  footer .tip { font-size: 12px; color: rgba(255,255,255,.2); }
+  footer p { margin: 2px 0; }
 
   @media (max-width: 640px) {
-    .main { padding: 24px 14px; gap: 28px; }
+    .main { padding: 40px 14px 24px; gap: 28px; }
+    .hero h1 { font-size: 34px; letter-spacing: 2px; }
+    .hero p { font-size: 15px; }
     header h1 { font-size: 28px; }
     .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .cat-card { max-width: none; border-radius: 22px; }
@@ -200,15 +301,32 @@
 </head>
 <body>
 
-<div class="main">
+<!-- ── 第一屏：欢迎页 ── -->
+<section class="hero" id="hero">
+  <h1>欢迎来到耶格的小屋</h1>
+  <p>这里收藏了许多实用的网址，等你来逛</p>
+  <a class="enter-btn" onclick="enterContent()">
+    进入小屋 <span>↓</span>
+  </a>
+  <div class="scroll-hint">
+    <span>下滑查看</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ── 第二屏：分类导航 ── -->
+<div class="main" id="content">
   <header>
-    <h1>📌 耶格的小屋</h1>
+    <div class="logo">🏠</div>
+    <h1>耶格的小屋</h1>
     <p>来都来了，那就看看吧</p>
   </header>
 
   <div class="cat-grid" id="catGrid"></div>
 
-  <footer>点击卡片查看链接</footer>
+  <footer>
+    <p>如果你有什么好的网址，可以加QQ 2351862143</p>
+  </footer>
 </div>
 
 <!-- ── 弹窗 ── -->
@@ -244,6 +362,7 @@ var SITE_DATA = {
   categories: [
     {
       name: "软件",
+      icon: "💾",
       links: [
         { title: "石用软件", url: "https://shiyrj.top/", desc: "下载日常软件与大学生专用软件" },
         { title: "Get软件库", url: "https://getr.top/", desc: "办公软件下载" },
@@ -257,6 +376,7 @@ var SITE_DATA = {
     },
     {
       name: "游戏",
+      icon: "🎮",
       links: [
         { title: "Gamer520", url: "https://www.gamer520.com/", desc: "游戏资源下载" },
         { title: "Koyso", url: "https://koyso.to/", desc: "游戏资源下载" },
@@ -273,6 +393,7 @@ var SITE_DATA = {
     },
     {
       name: "Galgame",
+      icon: "💖",
       links: [
         { title: "Cngal", url: "https://www.cngal.org/", desc: "Galgame 资料站" },
         { title: "Touchgal", url: "https://www.touchgal.ink/", desc: "Galgame 资源网站" },
@@ -283,6 +404,7 @@ var SITE_DATA = {
     },
     {
       name: "工具",
+      icon: "🛠️",
       links: [
         { title: "图片变清晰", url: "https://www.tpqxb.com/cleaner", desc: "在线图片清晰度增强" },
         { title: "在线抠图", url: "https://zh.bgsub.com/webapp/", desc: "AI 一键抠图" },
@@ -307,6 +429,7 @@ var SITE_DATA = {
     },
     {
       name: "学习",
+      icon: "📚",
       links: [
         { title: "菜鸟教程", url: "https://www.runoob.com/", desc: "全栈编程入门教程" },
         { title: "编程学习", url: "https://www.biancheng.love/", desc: "编程入门学习资源" },
@@ -320,6 +443,7 @@ var SITE_DATA = {
     },
     {
       name: "发现",
+      icon: "🧭",
       links: [
         { title: "果汁实验室", url: "http://guozhivip.com/lab/", desc: "有趣的在线小工具与发现" },
         { title: "硬核指南", url: "https://yinghezhinan.com/", desc: "视频、二次元、游戏综合推荐" },
@@ -333,6 +457,7 @@ var SITE_DATA = {
     },
     {
       name: "影音",
+      icon: "🎬",
       links: [
         { title: "电影电视", url: "https://iitang.com/tv", desc: "在线影视资源" },
         { title: "歌曲海", url: "https://www.gequhai.com/", desc: "音乐资源" }
@@ -340,6 +465,7 @@ var SITE_DATA = {
     },
     {
       name: "电子",
+      icon: "🔌",
       links: [
         { title: "EDAdong", url: "https://www.edadong.com/", desc: "EDA 电子元器件学习网站" },
         { title: "电气毕设", url: "https://www.aiesst.cn/product", desc: "电气专业毕设课设资源" }
@@ -347,6 +473,7 @@ var SITE_DATA = {
     },
     {
       name: "就业",
+      icon: "💼",
       links: [
         { title: "大学生就业", url: "https://account.chsi.com.cn/passport/login?service=https://job.ncss.cn/student/connect/chsi&entrytype=stu", desc: "国家大学生就业服务平台" },
         { title: "高校人才网", url: "https://www.gaoxiaojob.com/", desc: "高校招聘与求职" }
@@ -380,8 +507,9 @@ function renderCards() {
   for (var i = 0; i < SITE_DATA.categories.length; i++) {
     var cat = SITE_DATA.categories[i];
     var gradient = GRADIENTS[i % GRADIENTS.length];
-    html += '<div class="cat-card" data-idx="' + i + '">';
-    html += '<div class="icon-ring" style="background:' + gradient + '">' + xss(cat.name.charAt(0)) + '</div>';
+    var icon = cat.icon || cat.name.charAt(0);
+    html += '<div class="cat-card" data-idx="' + i + '" style="animation-delay:' + (i * 80) + 'ms">';
+    html += '<div class="icon-ring" style="background:' + gradient + '">' + xss(icon) + '</div>';
     html += '<div class="title">' + xss(cat.name) + '</div>';
     html += '<div class="sub">' + cat.links.length + ' 个链接</div>';
     html += '</div>';
@@ -403,7 +531,7 @@ function openModal(idx) {
   // 渲染头部
   var headHtml = '';
   headHtml += '<div class="title-group">';
-  headHtml += '<div class="dot" style="background:' + gradient + '">' + xss(cat.name.charAt(0)) + '</div>';
+  headHtml += '<div class="dot" style="background:' + gradient + '">' + xss(cat.icon || cat.name.charAt(0)) + '</div>';
   headHtml += '<h2>' + xss(cat.name) + '</h2>';
   headHtml += '<span class="badge">' + cat.links.length + ' 个</span>';
   headHtml += '</div>';
@@ -492,8 +620,46 @@ document.getElementById('catGrid').addEventListener('click', function(e) {
   }
 });
 
+// 点击「进入小屋」：欢迎页淡出 → 平滑滚到第二页
+function enterContent() {
+  var hero = document.getElementById('hero');
+  if (!hero || hero.classList.contains('fade-out')) return;
+  hero.classList.add('fade-out');
+  setTimeout(function() {
+    document.getElementById('content').scrollIntoView({ behavior: 'smooth' });
+  }, 500);
+}
+
+// 滚回顶部时恢复欢迎页
+window.addEventListener('scroll', function() {
+  var hero = document.getElementById('hero');
+  if (!hero) return;
+  if (window.scrollY < 100 && hero.classList.contains('fade-out')) {
+    hero.classList.remove('fade-out');
+  }
+}, { passive: true });
+
+// 卡片滚动进入视口时逐个显现（配合动画延迟实现错峰）
+function revealCards() {
+  var cards = document.querySelectorAll('.cat-card');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    cards.forEach(function(c) { io.observe(c); });
+  } else {
+    cards.forEach(function(c) { c.classList.add('show'); });
+  }
+}
+
 // 初始化
 renderCards();
+revealCards();
 </script>
 
 </body>
